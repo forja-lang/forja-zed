@@ -1,6 +1,6 @@
 id = "forja"
 name = "Forja"
-version = "0.1.0"
+version = "0.15.3"
 schema_version = 1
 authors = ["Forja"]
 description = "Soporte para Forja (fa): sintaxis, tema, LSP y Language Server forja-lsp"
