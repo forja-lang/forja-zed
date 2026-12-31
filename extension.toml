@@ -1,6 +1,6 @@
 id = "forja"
 name = "Forja"
-version = "0.15.3"
+version = "0.16.0"
 schema_version = 1
 authors = ["Forja"]
 description = "Soporte para Forja (fa): sintaxis, tema, LSP y Language Server forja-lsp"
@@ -8,4 +8,4 @@ repository = "https://github.com/forja-lang/forja-zed"
 
 [grammars.forja]
 repository = "https://github.com/forja-lang/tree-sitter-forja"
-rev = "f42e58ff25340dbc8eb3c05384078ed0ea5b6241"
+rev = "88f5848d5198a93c924f65a0fbc93d5ae3b0c942"
