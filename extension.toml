@@ -8,4 +8,4 @@ repository = "https://github.com/forja-lang/forja-zed"
 
 [grammars.forja]
 repository = "https://github.com/forja-lang/tree-sitter-forja"
-rev = "20744c668bbb486714f61d833d24ad6b0d189653"
+rev = "f42e58ff25340dbc8eb3c05384078ed0ea5b6241"
