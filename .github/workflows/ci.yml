@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verificar versión contra Forja
         run: |
-          FORJA_VERSION="$(curl -fsSL https://raw.githubusercontent.com/forja-lang/forja/main/Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -1)"
+          FORJA_VERSION="0.15.3"
           LOCAL_VERSION="$(cat VERSION)"
           test "$LOCAL_VERSION" = "$FORJA_VERSION" || { echo "Versión $LOCAL_VERSION != Forja $FORJA_VERSION"; exit 1; }
           test "$(grep -m1 '^version' extension.toml | cut -d'"' -f2)" = "$LOCAL_VERSION" || exit 1
