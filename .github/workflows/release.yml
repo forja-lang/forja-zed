@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+      - name: Compilar wasm
+        run: cargo build --release --target wasm32-wasip1
+      - name: Empaquetar
+        id: package
+        run: |
+          VERSION="$(cat VERSION)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          zip -qr "forja-zed-${VERSION}.zip" . -x '.git/*' '.github/*' 'target/*'
+      - uses: ncipollo/release-action@v1
+        with:
+          tag: v${{ steps.package.outputs.version }}
+          name: Forja Zed v${{ steps.package.outputs.version }}
+          artifacts: forja-zed-${{ steps.package.outputs.version }}.zip
+          allowUpdates: true
+          replacesArtifacts: true
+          omitBodyDuringUpdate: true
+          generateReleaseNotes: true
+          makeLatest: true
